@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Артикли a / the / нулевой. Гайд от Shyngys</title>
+<meta name="description" content="a, the и нулевой артикль по-человечески. Когда какой, где артикль не нужен вообще. Озвучка, анимации, тренажёр. Мобайл-фёрст.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --bg2:#eef4fb; --ink:#0a1a2f; --muted:#5a6b80;
+  --line:rgba(10,26,47,.09); --line2:rgba(10,26,47,.16);
+  --brand:#0a84ff; --brand2:#3a9dff; --accent:#00c2b8;
+  --dark:#08182c; --dark2:#0e2440; --dark-ink:#e8f2fe; --dark-muted:#9ab2cc;
+  --shadow:0 18px 44px rgba(10,26,47,.15);
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;font-size:16px}
+img,svg{max-width:100%;display:block}a{color:inherit}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;margin:0;line-height:1.08}p{margin:0}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--brand),var(--accent));z-index:200;width:0%}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 18px;height:50px;background:rgba(255,255,255,.8);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);border-bottom:1px solid var(--line);transition:.3s}
+.nav.dark{background:rgba(8,24,44,.72);border-bottom-color:rgba(255,255,255,.1);color:#fff}
+.nav .logo{font-weight:800;font-size:13px;display:flex;align-items:center;gap:7px}
+.nav .logo .dot{width:8px;height:8px;border-radius:50%;background:var(--brand);animation:pulse 2s infinite}
+.nav .menu{list-style:none;display:none;gap:20px;margin:0;padding:0}
+.nav .menu a{font-size:12.5px;opacity:.75;text-decoration:none;transition:.2s}.nav .menu a:hover{opacity:1}
+@media(min-width:820px){.nav{height:54px;padding:0 40px}.nav .menu{display:flex}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.5}}
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:96px 20px 50px;position:relative;overflow:hidden;background:radial-gradient(900px 500px at 50% -5%,#d9ebff 0%,transparent 60%),var(--bg)}
+.blob{position:absolute;border-radius:50%;filter:blur(55px);opacity:.55;pointer-events:none;z-index:0}
+.b1{width:280px;height:280px;background:linear-gradient(135deg,#7ab8ff,#5ad1e0);top:-70px;left:-60px;animation:f1 15s ease-in-out infinite}
+.b2{width:240px;height:240px;background:linear-gradient(135deg,#8affe0,#4fd0ff);bottom:-80px;right:-50px;animation:f2 17s ease-in-out infinite}
+@keyframes f1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,40px) scale(1.12)}}
+@keyframes f2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-30px,-30px) scale(1.15)}}
+.eyebrow{font-size:12px;font-weight:700;color:var(--brand);letter-spacing:.09em;text-transform:uppercase;margin-bottom:16px;z-index:1;opacity:0;animation:fadeUp .8s var(--ease) .1s forwards}
+.hero h1{font-size:clamp(34px,10vw,80px);max-width:1000px;z-index:1;letter-spacing:-.03em}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line span{display:block;transform:translateY(110%);animation:reveal .9s var(--ease) forwards}
+.hero h1 .line:nth-child(1) span{animation-delay:.15s}.hero h1 .line:nth-child(2) span{animation-delay:.32s}
+.accent{background:linear-gradient(135deg,var(--brand),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes reveal{to{transform:translateY(0)}}
+.hero .sub{margin-top:22px;font-size:clamp(16px,4.6vw,20px);color:var(--muted);max-width:620px;z-index:1;opacity:0;animation:fadeUp .8s var(--ease) .5s forwards}
+.hero .cta{margin-top:34px;display:inline-flex;align-items:center;gap:9px;padding:15px 30px;border-radius:100px;background:var(--ink);color:#fff;font-size:15px;font-weight:600;text-decoration:none;z-index:1;opacity:0;animation:fadeUp .8s var(--ease) .7s forwards;transition:transform .3s var(--ease)}
+.hero .cta:active{transform:scale(.96)}.hero .cta svg{animation:bd 1.6s infinite}
+@keyframes bd{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.dec-wrap{margin-top:44px;width:100%;max-width:600px;z-index:1;padding:0 6px}
+.dec{width:100%;height:auto;border-radius:20px;background:linear-gradient(180deg,#fbfdff,#eef5fc);box-shadow:var(--shadow);padding:8px}
+section{padding:74px 20px;position:relative}
+@media(min-width:820px){section{padding:110px 20px}}
+.wrap{max-width:960px;margin:0 auto}
+.kicker{font-size:12px;font-weight:700;color:var(--brand);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px}
+.h2{font-size:clamp(26px,7vw,48px);max-width:720px}
+.lead{font-size:clamp(16px,4.4vw,19px);color:var(--muted);max-width:660px;margin-top:16px}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.reveal.in{opacity:1;transform:translateY(0)}
+.story{background:var(--bg2);border-radius:24px;padding:26px 22px;margin-top:32px;font-size:clamp(16px,4.4vw,19px);line-height:1.7;position:relative}
+@media(min-width:820px){.story{padding:40px}}
+.story .qm{font-size:56px;color:var(--line2);font-family:Georgia,serif;line-height:0;position:absolute;top:26px;left:20px}
+.story p{margin-top:14px}.story p:first-of-type{margin-top:0}.story b{color:var(--brand)}
+.speak{width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(10,26,47,.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.2s;color:var(--brand)}
+.speak:active{transform:scale(.9)}.speak.playing{background:var(--brand);color:#fff;animation:sp .6s infinite}.speak svg{width:13px;height:13px}
+@keyframes sp{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+/* three article cards */
+.tri{display:grid;grid-template-columns:1fr;gap:18px;margin-top:36px}
+@media(min-width:720px){.tri{grid-template-columns:repeat(3,1fr)}}
+.acard{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+@media(min-width:820px){.acard:hover{transform:translateY(-5px);box-shadow:var(--shadow)}}
+.acard .art{font-size:44px;font-weight:900;letter-spacing:-.03em;line-height:1;background:linear-gradient(135deg,var(--brand),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.acard h3{font-size:17px;margin-top:10px}
+.acard .blurb{color:var(--muted);font-size:14px;margin-top:8px}
+.acard .exline{display:flex;align-items:center;gap:8px;margin-top:14px;padding:11px 12px;border-radius:12px;background:var(--bg2)}
+.acard .en{font-weight:600;font-size:14px;flex:1}
+.acard .en .ru{display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:2px}
+.the{color:var(--brand);font-weight:800}.aa{color:var(--accent);font-weight:800}.zero{color:var(--muted);text-decoration:line-through;font-weight:800}
+/* dark zero rules */
+.dark-section{background:var(--dark);color:var(--dark-ink)}
+.dark-section .kicker{color:var(--brand2)}.dark-section .lead{color:var(--dark-muted)}
+.zerogrid{margin-top:32px;display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:720px){.zerogrid{grid-template-columns:1fr 1fr}}
+.zcard{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:20px}
+.zcard .ic{font-size:26px}
+.zcard h4{font-size:15px;margin-top:8px}
+.zcard .big{font-size:clamp(16px,4.6vw,19px);font-weight:700;margin-top:8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.zcard .note{color:var(--dark-muted);font-size:13.5px;margin-top:6px}
+.zcard .speak{background:rgba(255,255,255,.08);color:#fff}.zcard .speak.playing{background:var(--brand2)}
+/* dialog scene тётушка */
+.dialog{margin-top:34px;display:flex;flex-direction:column;gap:14px}
+.bubble{max-width:85%;padding:15px 18px;border-radius:20px;font-size:15px;line-height:1.5;position:relative}
+.bubble.me{align-self:flex-end;background:var(--brand);color:#fff;border-bottom-right-radius:6px}
+.bubble.her{align-self:flex-start;background:var(--bg2);border-bottom-left-radius:6px}
+.bubble .who{font-size:11px;font-weight:700;opacity:.7;margin-bottom:3px;text-transform:uppercase;letter-spacing:.04em}
+/* wrong/right chips */
+.updown{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.mist{flex:1;min-width:200px;padding:16px 18px;border-radius:16px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:11px}
+.mist.no{background:#fdeceb;color:#c62828}
+.mist.yes{background:#e5f8f4;color:#0a7d72}
+.mist svg{width:19px;height:19px;flex-shrink:0}
+/* quiz */
+.quiz{margin-top:36px;background:#fff;border-radius:24px;padding:24px;box-shadow:var(--shadow)}
+.quiz .q{font-size:clamp(17px,4.8vw,21px);font-weight:700;margin-bottom:6px}
+.quiz .qsub{color:var(--muted);font-size:14px;margin-bottom:18px}
+.quiz .opts{display:flex;flex-direction:column;gap:10px}
+.opt{padding:15px 16px;border-radius:14px;border:1.5px solid var(--line2);font-size:15px;font-weight:600;text-align:left;transition:.2s;background:#fff}.opt:active{transform:scale(.99)}
+.opt.correct{background:#e5f2ff;border-color:var(--brand);color:#0857a8}
+.opt.wrong{background:#fdeceb;border-color:#e79191;color:#c62828}
+.opt .fb{display:block;font-weight:400;font-size:13px;margin-top:6px;opacity:0;max-height:0;overflow:hidden;transition:.3s}
+.opt.correct .fb,.opt.wrong .fb{opacity:1;max-height:80px}
+.quiz .counter{margin-top:16px;font-size:13px;color:var(--muted);text-align:center}
+.faq-item{border-top:1px solid var(--line);padding:20px 0}.faq-item:last-child{border-bottom:1px solid var(--line)}
+.faq-item summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:17px;font-weight:700}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary .pl{font-size:22px;font-weight:300;transition:transform .3s var(--ease);flex-shrink:0}
+.faq-item[open] summary .pl{transform:rotate(45deg)}
+.faq-item .answer{color:var(--muted);margin-top:12px;font-size:15px;max-width:720px}.faq-item .answer i{color:var(--ink)}
+.closing{text-align:center;background:linear-gradient(160deg,#08182c,#123a5c);color:#fff;border-radius:28px;padding:56px 24px;margin:0 16px}
+@media(min-width:820px){.closing{padding:90px 30px;margin:0 20px}}
+.closing h2{font-size:clamp(25px,6.5vw,42px);max-width:680px;margin:0 auto}
+.closing p{color:var(--dark-muted);margin-top:18px;font-size:16px;max-width:560px;margin-left:auto;margin-right:auto}
+.closing .sig{margin-top:30px;font-size:13px;color:var(--brand2);font-weight:700;letter-spacing:.04em}
+footer{padding:40px 20px 60px;text-align:center;color:var(--muted);font-size:12.5px}footer a{color:var(--brand);text-decoration:none}
+.more{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.more a{font-size:12px;padding:8px 14px;border-radius:100px;background:var(--bg2);text-decoration:none;font-weight:600;transition:.2s}.more a:active{transform:scale(.95)}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<nav class="nav" id="nav">
+  <div class="logo"><span class="dot"></span> Артикли</div>
+  <ul class="menu">
+    <li><a href="#idea">Суть</a></li>
+    <li><a href="#three">a / the / 0</a></li>
+    <li><a href="#zero">Тишина</a></li>
+    <li><a href="#story">Тётушка</a></li>
+    <li><a href="#quiz">Тест</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="eyebrow">Грамматика по-шыныгысовски · 04</div>
+  <h1>
+    <span class="line"><span>a, the и</span></span>
+    <span class="line"><span><span class="accent">великая тишина</span></span></span>
+  </h1>
+  <p class="sub">Три буквы, из-за которых репетитор хваталась за сердце. Разберём, когда a, когда the, а когда артикль не нужен вообще.</p>
+  <a href="#idea" class="cta">Погнали
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </a>
+  <div class="dec-wrap">
+    <svg class="dec" viewBox="0 0 580 190" xmlns="http://www.w3.org/2000/svg">
+      <text x="290" y="40" font-size="14" fill="#5a6b80" font-family="Inter,sans-serif" font-weight="600" text-anchor="middle">один вопрос решает артикль</text>
+      <!-- decision -->
+      <g font-family="Inter,sans-serif" font-weight="800" text-anchor="middle">
+        <rect x="205" y="60" width="170" height="40" rx="10" fill="#0a84ff"/>
+        <text x="290" y="86" font-size="14" fill="#fff">знаем, о чём речь?</text>
+        <!-- the -->
+        <line x1="240" y1="100" x2="120" y2="140" stroke="#0a84ff" stroke-width="2"/>
+        <circle cx="105" cy="152" r="26" fill="#fff" stroke="#0a84ff" stroke-width="3"><animate attributeName="r" values="26;29;26" dur="2s" repeatCount="indefinite"/></circle>
+        <text x="105" y="158" font-size="16" fill="#0a84ff">the</text>
+        <text x="105" y="188" font-size="11" fill="#5a6b80" font-weight="600">да, конкретное</text>
+        <!-- a -->
+        <line x1="340" y1="100" x2="470" y2="140" stroke="#00c2b8" stroke-width="2"/>
+        <circle cx="475" cy="152" r="26" fill="#fff" stroke="#00c2b8" stroke-width="3"/>
+        <text x="475" y="158" font-size="16" fill="#00c2b8">a / an</text>
+        <text x="475" y="188" font-size="11" fill="#5a6b80" font-weight="600">нет, любое одно</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section id="idea">
+  <div class="wrap reveal">
+    <div class="kicker">Суть</div>
+    <h2 class="h2">Артикль это ответ на вопрос «мы знаем, о чём речь?»</h2>
+    <p class="lead">The значит «то самое, конкретное, оба понимаем какое». A/an значит «одно из многих, любое, впервые упоминаю». А иногда правильный ответ это вообще молчание.</p>
+    <div class="story">
+      <span class="qm">“</span>
+      <p>Я когда-то нашёл репетитора. Тётушка старой закалки, взгляд как рентген. Она говорит: расскажи, как день прошёл. Я набираю воздуха и выдаю: <b>ай хэв зе брекфаст.</b></p>
+      <p>Её лицо перекосило, будто я ей на ковёр плюнул. «Какой зе? Ты этот завтрак год готовил? Или он у тебя единственный в жизни?» С этого и начался мой роман с артиклями.</p>
+    </div>
+  </div>
+</section>
+
+<section id="three" style="background:var(--bg2)">
+  <div class="wrap reveal">
+    <div class="kicker">Три состояния</div>
+    <h2 class="h2">a/an, the и нулевой</h2>
+    <p class="lead">Смотри на существительное и задавай один вопрос: собеседник уже знает, о каком именно предмете речь?</p>
+    <div class="tri">
+      <div class="acard">
+        <div class="art">a / an</div>
+        <h3>Любое, одно из многих</h3>
+        <div class="blurb">Первое упоминание, не важно какое конкретно. an перед гласным звуком.</div>
+        <div class="exline"><div class="en">I saw <span class="aa">a</span> dog.<span class="ru">Какую-то собаку, впервые.</span></div><button class="speak" data-say="I saw a dog."><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 2 4 6H1v4h3l4 4zM11 5a3 3 0 010 6"/></svg></button></div>
+        <div class="exline"><div class="en">She's <span class="aa">an</span> engineer.<span class="ru">Профессия, одна из.</span></div><button class="speak" data-say="She is an engineer."><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 2 4 6H1v4h3l4 4zM11 5a3 3 0 010 6"/></svg></button></div>
+      </div>
+      <div class="acard">
+        <div class="art">the</div>
+        <h3>То самое, конкретное</h3>
+        <div class="blurb">Оба знаем какое. Второе упоминание, уникальное, единственное в мире.</div>
+        <div class="exline"><div class="en"><span class="the">The</span> dog was huge.<span class="ru">Та самая собака, уже знаем.</span></div><button class="speak" data-say="The dog was huge."><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 2 4 6H1v4h3l4 4zM11 5a3 3 0 010 6"/></svg></button></div>
+        <div class="exline"><div class="en"><span class="the">The</span> sun is bright.<span class="ru">Солнце одно, уникальное.</span></div><button class="speak" data-say="The sun is bright."><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 2 4 6H1v4h3l4 4zM11 5a3 3 0 010 6"/></svg></button></div>
+      </div>
+      <div class="acard">
+        <div class="art">∅</div>
+        <h3>Нулевой, тишина</h3>
+        <div class="blurb">Общие понятия, множественное в целом, имена, еда, транспорт, дни.</div>
+        <div class="exline"><div class="en"><span class="zero">the</span> Dogs are loyal.<span class="ru">Собаки вообще, как вид.</span></div><button class="speak" data-say="Dogs are loyal."><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 2 4 6H1v4h3l4 4zM11 5a3 3 0 010 6"/></svg></button></div>
+        <div class="exline"><div class="en">I have <span class="zero">the</span> breakfast.<span class="ru">Просто have breakfast. Без зе.</span></div><button class="speak" data-say="I have breakfast at eight."><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 2 4 6H1v4h3l4 4zM11 5a3 3 0 010 6"/></svg></button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="zero" class="dark-section">
+  <div class="wrap reveal">
+    <div class="kicker">Великая тишина</div>
+    <h2 class="h2">Где артикль не нужен вообще</h2>
+    <p class="lead">Нулевой артикль экономит время и нервы собеседника. Имена, города, дни недели, еда и транспорт любят тишину.</p>
+    <div class="zerogrid">
+      <div class="zcard">
+        <div class="ic">🍳</div>
+        <h4>Приёмы пищи</h4>
+        <div class="big">I have breakfast at 8.
+          <button class="speak" data-say="I have breakfast at eight."><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 2 4 6H1v4h3l4 4zM11 5a3 3 0 010 6"/></svg></button></div>
+        <div class="note">Have breakfast, lunch, dinner. Просто жри, без the.</div>
+      </div>
+      <div class="zcard">
+        <div class="ic">🚌</div>
+        <h4>Транспорт с by</h4>
+        <div class="big">I go to work by bus.
+          <button class="speak" data-say="I go to work by bus."><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 2 4 6H1v4h3l4 4zM11 5a3 3 0 010 6"/></svg></button></div>
+        <div class="note">By bus, by car, by plane. Ты просто перемещаешь свою тушку.</div>
+      </div>
+      <div class="zcard">
+        <div class="ic">📅</div>
+        <h4>Дни и месяцы</h4>
+        <div class="big">See you on Monday.
+          <button class="speak" data-say="See you on Monday."><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 2 4 6H1v4h3l4 4zM11 5a3 3 0 010 6"/></svg></button></div>
+        <div class="note">On Monday, in July. Перед днями и месяцами артикль не нужон.</div>
+      </div>
+      <div class="zcard">
+        <div class="ic">🌍</div>
+        <h4>Имена, города, страны</h4>
+        <div class="big">She lives in Vienna.
+          <button class="speak" data-say="She lives in Vienna."><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 2 4 6H1v4h3l4 4zM11 5a3 3 0 010 6"/></svg></button></div>
+        <div class="note">Anna, London, Austria. (Но: the USA, the UK, the Alps.)</div>
+      </div>
+    </div>
+    <div class="updown">
+      <div class="mist no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 6l12 12M18 6L6 18"/></svg>I go by the bus.</div>
+      <div class="mist yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>I go by bus.</div>
+    </div>
+  </div>
+</section>
+
+<section id="story">
+  <div class="wrap reveal">
+    <div class="kicker">Урок с тётушкой</div>
+    <h2 class="h2">Сапёр на минном поле</h2>
+    <p class="lead">Реальный диалог с урока. Каждая её реплика это правило, которое врезалось в память сильнее любого учебника.</p>
+    <div class="dialog">
+      <div class="bubble me"><div class="who">я</div>Ай хэв зе брекфаст.</div>
+      <div class="bubble her"><div class="who">тётушка</div>Какой зе? Перед едой артикль не ставим. Have breakfast. Have lunch. Просто жри.</div>
+      <div class="bubble me"><div class="who">я</div>Потом поехал на работу. Бай зе бас.</div>
+      <div class="bubble her"><div class="who">тётушка</div>У тебя мания величия. By bus. By car. Транспорт не требует уточнений.</div>
+      <div class="bubble me"><div class="who">я</div>(в панике) Он мандей...</div>
+      <div class="bubble her"><div class="who">тётушка</div>Наконец-то дошло. Перед днями недели тоже тишина. Молодец.</div>
+    </div>
+    <div class="story">
+      <p>Вышел с урока голым. Никаких зе. Никаких э. Просто мужик, который <b>by bus</b> едет <b>home</b> in winter.</p>
+      <p>P.S. Нулевой артикль экономит вам время и нервы собеседника. Не усложняйте. Simply the best, короче.</p>
+    </div>
+  </div>
+</section>
+
+<section id="quiz" style="background:var(--bg2)">
+  <div class="wrap reveal">
+    <div class="kicker">Проверь себя</div>
+    <h2 class="h2">Мини-тест на 3 вопроса</h2>
+    <p class="lead">a, the или тишина? Выбирай, объяснение сразу.</p>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap reveal">
+    <div class="kicker">Вопросы</div>
+    <h2 class="h2">Коротко о том, что ещё спрашивают</h2>
+    <div style="margin-top:28px">
+      <details class="faq-item" open>
+        <summary>a или an, как не путать?<span class="pl">+</span></summary>
+        <div class="answer">Смотри на звук, а не на букву. Гласный звук → an: <i>an hour</i> (h немая), <i>an MBA</i> (эм). Согласный звук → a: <i>a university</i> (звучит как «ю»), <i>a European</i>. Ухо главнее написания.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Почему the USA, но просто Austria?<span class="pl">+</span></summary>
+        <div class="answer">the ставят перед странами, где есть «союз/группа»: <i>the United States, the UK, the Netherlands</i>, а также перед горными хребтами, реками, океанами (<i>the Alps, the Nile</i>). Одиночные страны и города идут без артикля.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Второе упоминание всегда the?<span class="pl">+</span></summary>
+        <div class="answer">Да, это золотое правило. Первый раз вводишь через a (<i>I bought a car</i>), дальше это уже «та самая» вещь (<i>The car is red</i>). Собеседник теперь в курсе, значит the.</div>
+      </details>
+      <details class="faq-item">
+        <summary>С абстрактными словами (love, music) какой артикль?<span class="pl">+</span></summary>
+        <div class="answer">В общем смысле нулевой: <i>Music is my life. Love hurts.</i> Но если сужаешь до конкретного, появляется the: <i>the music at the party</i> (та самая, на вечеринке).</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="closing reveal">
+    <h2>Артикль это про «мы уже знаем, о чём речь, или нет».</h2>
+    <p>Конкретное и общее для нас the. Любое одно это a. А еда, транспорт, дни и имена любят тишину. Три состояния, один вопрос.</p>
+    <div class="sig">Гайд от Shyngys</div>
+  </div>
+  <div class="more">
+    <a href="../prepositions-of-movement/">Предлоги движения</a>
+    <a href="../present-perfect-en/">Present Perfect</a>
+    <a href="../future-tenses-en/">Будущее время</a>
+    <a href="../gerund-infinitive-en/">Герундий</a>
+    <a href="../stative-verbs-en/">Stative verbs</a>
+  </div>
+</section>
+
+<footer>Гайд по английскому в стиле Shyngys · Озвучка через Web Speech API · <a href="https://github.com/stellasdeutsch-dev" target="_blank" rel="noopener">GitHub</a></footer>
+
+<script>
+function speak(t,btn){if(!('speechSynthesis'in window)){return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.95;if(btn){btn.classList.add('playing');u.onend=()=>btn.classList.remove('playing');u.onerror=()=>btn.classList.remove('playing')}speechSynthesis.speak(u)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(b.getAttribute('data-say'),b)});
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const nav=document.getElementById('nav');
+new IntersectionObserver(es=>es.forEach(en=>nav.classList.toggle('dark',en.isIntersecting)),{rootMargin:'-50px 0px -80% 0px'}).observe(document.getElementById('zero'));
+const pr=document.getElementById('progress');addEventListener('scroll',()=>{const h=document.documentElement;pr.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+const QS=[
+  {q:'I go to work ___ bus every day.',sub:'Транспорт с by.',opts:[
+    {t:'нулевой (by bus)',ok:true,fb:'Да. by + транспорт это тишина.'},
+    {t:'the (by the bus)',ok:false,fb:'the тут лишний, транспорт не уточняем.'},
+    {t:'a (by a bus)',ok:false,fb:'a тоже не нужен, это устойчивая форма by bus.'}]},
+  {q:'I bought a car. ___ car is red.',sub:'Второе упоминание.',opts:[
+    {t:'A',ok:false,fb:'a только при первом знакомстве с предметом.'},
+    {t:'The',ok:true,fb:'Именно. Уже знаем какая машина, значит the.'},
+    {t:'нулевой',ok:false,fb:'Конкретный предмет требует the.'}]},
+  {q:'She is ___ honest person.',sub:'Смотри на звук после артикля.',opts:[
+    {t:'a',ok:false,fb:'honest начинается с немой h, звук гласный.'},
+    {t:'an',ok:true,fb:'Да. h немая, звучит гласный, значит an.'},
+    {t:'the',ok:false,fb:'Это любой честный человек, не конкретный.'}]},
+];
+let qi=0,score=0;const quiz=document.getElementById('quiz');
+function render(){const it=QS[qi];quiz.innerHTML=`<div class="q">${it.q}</div><div class="qsub">${it.sub}</div><div class="opts"></div><div class="counter">Вопрос ${qi+1} из ${QS.length} · очков: ${score}</div>`;const box=quiz.querySelector('.opts');it.opts.forEach(o=>{const b=document.createElement('button');b.className='opt';b.innerHTML=`${o.t}<span class="fb">${o.fb}</span>`;b.onclick=()=>{if(box.dataset.done)return;box.dataset.done=1;b.classList.add(o.ok?'correct':'wrong');if(o.ok)score++;else{const c=[...box.children].find(x=>x.textContent.startsWith(it.opts.find(z=>z.ok).t));c&&c.classList.add('correct')}setTimeout(()=>{qi++;if(qi<QS.length)render();else finish()},1700)};box.appendChild(b)})}
+function finish(){quiz.innerHTML=`<div class="q">Готово. ${score} из ${QS.length}.</div><div class="qsub">${score===QS.length?'Тётушка бы гордилась. Simply the best.':'Норм. Вернись к трём состояниям и попробуй снова.'}</div><div class="opts"><button class="opt" onclick="qi=0;score=0;render()">Пройти заново</button></div>`}
+render();
+</script>
+</body>
+</html>
